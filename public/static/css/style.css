@@ -94,6 +94,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .wordmark-heart { color: var(--pink-dark); font-size: 1.25rem; vertical-align: -2px; }
 .screen { display: none; min-height: 635px; }
 .screen.is-active { display: grid; animation: screen-arrive .55s cubic-bezier(.2, .75, .3, 1) both; }
+.screen.is-active.content-screen { display: block; }
 .screen[hidden] { display: none !important; }
 @keyframes screen-arrive {
   from { opacity: 0; transform: translateY(10px); }
@@ -292,7 +293,7 @@ h1 {
 
 .letter-screen { padding-top: 38px; }
 .letter-stage { position: relative; display: flex; min-height: 337px; flex-direction: column; align-items: center; justify-content: flex-end; padding-top: 10px; }
-.envelope { position: relative; width: min(370px, 82vw); height: 220px; perspective: 1000px; }
+.envelope { position: relative; width: min(370px, 100%); height: 220px; perspective: 1000px; }
 .envelope-back { position: absolute; inset: 0; z-index: 1; border-radius: 10px 10px 16px 16px; background: #efb4c4; box-shadow: 0 18px 28px rgba(126, 78, 96, .14); }
 .envelope-front { position: absolute; inset: 0; z-index: 4; border-radius: 10px 10px 16px 16px; background: linear-gradient(145deg, #f8d3dc, #edb5c5); clip-path: polygon(0 35%, 50% 75%, 100% 35%, 100% 100%, 0 100%); }
 .envelope-flap { position: absolute; inset: 0 0 auto; z-index: 5; height: 61%; border-radius: 10px 10px 0 0; background: #f3c4d0; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; transition: transform .7s cubic-bezier(.2,.7,.2,1), z-index 0s .35s; }
@@ -393,8 +394,8 @@ h1 {
   .photo-caption { padding-top: 7px; font-size: .68rem; }
   .photo-zoom { width: 26px; height: 26px; opacity: 1; }
   .customize-hint { font-size: .62rem; line-height: 1.6; }
-  .section-actions { align-items: flex-start; margin-top: 20px; }
-  .section-actions .button { min-height: 38px; padding: 0 12px; font-size: .59rem; white-space: nowrap; }
+  .section-actions { align-items: flex-start; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+  .section-actions .button { min-height: 38px; padding: 0 12px; font-size: .59rem; text-align: center; white-space: normal; }
   .section-actions .text-link { font-size: .61rem; }
   .player-card { flex-direction: column; gap: 18px; padding: 21px 17px; }
   .record-wrap { flex-basis: auto; }

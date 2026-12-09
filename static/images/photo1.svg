@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 480" role="img">
+  <defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe4ea"/><stop offset="1" stop-color="#f6c6d5"/></linearGradient></defs>
+  <rect width="420" height="480" fill="url(#a)"/>
+  <circle cx="210" cy="210" r="118" fill="#fff7f4" opacity=".8"/>
+  <path d="M210 181c-24-36-72-6-52 27l52 56 52-56c20-33-28-63-52-27z" fill="#dc829e"/>
+  <path d="M76 84h17m-8-8v17m245 65h14m-7-7v14M110 330h18m-9-9v18" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+  <text x="210" y="402" fill="#945c71" font-family="Georgia,serif" font-size="24" text-anchor="middle">your favorite photo</text>
+  <text x="210" y="432" fill="#b17f90" font-family="Arial,sans-serif" font-size="12" letter-spacing="3" text-anchor="middle">REPLACE THIS PLACEHOLDER</text>
+</svg>

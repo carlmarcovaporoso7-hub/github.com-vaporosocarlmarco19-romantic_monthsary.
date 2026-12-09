@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8d3df"/><stop offset="1" stop-color="#e8dcf4"/></linearGradient></defs>
+  <rect width="400" height="400" rx="38" fill="url(#bg)"/>
+  <circle cx="200" cy="183" r="118" fill="#fff8f1" opacity=".58"/>
+  <circle cx="200" cy="183" r="81" fill="#f3bfd0" opacity=".8"/>
+  <path d="M200 135c-23-32-66-4-48 24l48 53 48-53c18-28-25-56-48-24z" fill="#d87998"/>
+  <path d="M85 99h18m-9-9v18m198 29h16m-8-8v16M112 244h14m-7-7v14m176-32h18m-9-9v18" stroke="#fffaf5" stroke-width="5" stroke-linecap="round"/>
+  <text x="200" y="302" fill="#725465" font-family="Georgia,serif" font-size="26" text-anchor="middle">our little melody</text>
+  <text x="200" y="332" fill="#997d8c" font-family="Arial,sans-serif" font-size="13" letter-spacing="4" text-anchor="middle">YOU + ME · ALWAYS</text>
+</svg>

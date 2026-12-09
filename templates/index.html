@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1f4">
+  <meta name="description" content="A little interactive love note, made just for you.">
+  <title>{{ site.title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="heart-field" id="heart-field" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <div class="topline">
+      <a class="wordmark" href="#welcome" data-screen-target="welcome" aria-label="Return to the welcome screen">
+        <span class="wordmark-heart" aria-hidden="true">♡</span> just for you
+      </a>
+    </div>
+
+    <section class="screen welcome-screen is-active" id="welcome" aria-labelledby="welcome-heading">
+      <div class="welcome-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> a little something from me</p>
+        <h1 id="welcome-heading">{{ site.welcome_title }}</h1>
+        <p class="welcome-question">{{ site.welcome_prompt }}</p>
+        <p class="welcome-note">I made you a tiny place full of all the things I love about us.</p>
+        <div class="welcome-actions">
+          <button class="button button-primary" type="button" data-screen-target="menu">SURE! <span aria-hidden="true">♡</span></button>
+          <button class="button button-quiet" id="nah-button" type="button">NAH <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="plea-box" id="plea-box" hidden>
+          <p class="plea-message">PRETTY PLEASE? I made this just for you.</p>
+          <button class="button button-primary button-small" type="button" data-screen-target="menu">OKAY, FINE. <span aria-hidden="true">♡</span></button>
+        </div>
+      </div>
+      <div class="welcome-art">
+        <span class="doodle doodle-sparkle sparkle-one" aria-hidden="true">✦</span>
+        <span class="doodle doodle-heart" aria-hidden="true">♡</span>
+        <img src="{{ url_for('static', filename='images/kitten.svg') }}" alt="A sweet illustrated kitten holding a heart">
+        <span class="art-caption">a surprise, made with love</span>
+      </div>
+      <span class="side-note" aria-hidden="true">made with all my heart</span>
+    </section>
+
+    <section class="screen menu-screen" id="menu" aria-labelledby="menu-heading" hidden>
+      <div class="section-heading centered-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> open a little piece of us <span class="eyebrow-line"></span></p>
+        <h1 id="menu-heading">{{ site.menu_title }}</h1>
+        <p>Pick whichever your heart feels like first.</p>
+      </div>
+      <div class="menu-grid">
+        <button class="menu-card card-pink" type="button" data-screen-target="memories">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="10" y="8" width="28" height="32" rx="7"></rect><circle cx="24" cy="24" r="8"></circle><circle class="icon-dot" cx="33" cy="14" r="2"></circle></svg>
+          </span>
+          <span class="card-copy"><span class="card-kicker">01 · little snapshots</span><strong>Our Memories</strong><span>all my favorite moments</span></span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="menu-card card-lilac" type="button" data-screen-target="music">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M29 10v23a7 7 0 1 1-4-6.3V16l14-3v17a7 7 0 1 1-4-6.3V10z"></path></svg>
+          </span>
+          <span class="card-copy"><span class="card-kicker">02 · press play</span><strong>Our Special Song</strong><span>the one that feels like us</span></span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="menu-card card-yellow" type="button" data-screen-target="flower">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M24 24v17M24 32c-7-7-14-2-14-2 2 9 10 10 14 2zm0-4c7-7 14-2 14-2-2 9-10 10-14 2z"></path><path d="M24 8c2.4-5.7 9.2-2 6.7 2.4 5.2-3.1 8.6 3.8 3.6 6 5.7 2.3 2.7 9.2-2.7 7-1.6 5.6-9.1 4.7-7.6-.9-3.1 5.1-9.8 1.4-6.1-3.1-5.9 1.8-8.3-5.5-2.5-6.4-4.1-4.5 1.2-9.5 5.3-5z"></path><circle cx="24" cy="18" r="4"></circle></svg>
+          </span>
+          <span class="card-copy"><span class="card-kicker">03 · just because</span><strong>A Flower For You</strong><span>a little sunshine to keep</span></span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="menu-card card-peach" type="button" data-screen-target="letter">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="7" y="11" width="34" height="27" rx="5"></rect><path d="m9 15 15 12 15-12M9 35l11-10m19 10L28 25"></path><path d="M36 8c-2-3-7-1-5 3l2 3 3-2c4-2 2-7-1-4"></path></svg>
+          </span>
+          <span class="card-copy"><span class="card-kicker">04 · from my heart</span><strong>A Little Letter</strong><span>things I want you to know</span></span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <button class="text-link finish-link" type="button" data-screen-target="finale">skip to my last little note <span aria-hidden="true">♡</span></button>
+    </section>
+
+    <section class="screen content-screen" id="memories" aria-labelledby="memories-heading" hidden>
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> pieces of my favorite story</p>
+        <h1 id="memories-heading">Our little memories<span class="heading-heart">♡</span></h1>
+        <p>Every ordinary day feels a little more golden with you in it.</p>
+      </div>
+      <div class="gallery-grid">
+        {% for photo in site.gallery %}
+        <button class="photo-card" type="button" data-lightbox-src="{{ url_for('static', filename=photo.image) }}" data-lightbox-alt="{{ photo.alt }}" data-lightbox-caption="{{ photo.caption }}">
+          <span class="photo-frame">
+            <img src="{{ url_for('static', filename=photo.image) }}" alt="{{ photo.alt }}" loading="lazy">
+            <span class="photo-zoom" aria-hidden="true">＋</span>
+          </span>
+          <span class="photo-caption">{{ photo.caption }} <span aria-hidden="true">♡</span></span>
+        </button>
+        {% endfor %}
+      </div>
+      <p class="customize-hint">A few of my favorite moments with you — tap any photo to see it up close.</p>
+      <div class="section-actions"><button class="button button-outline" type="button" data-screen-target="menu">← Back to our menu</button><button class="text-link" type="button" data-screen-target="finale">finish with a kiss ♡</button></div>
+    </section>
+
+    <section class="screen content-screen music-screen" id="music" aria-labelledby="music-heading" hidden>
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> a song that makes me think of you</p>
+        <h1 id="music-heading">Our special song<span class="heading-heart">♡</span></h1>
+        <p>For all the little moments that deserve a soundtrack.</p>
+      </div>
+      <div class="player-card">
+        <div class="record-wrap">
+          <img class="record-cover" src="{{ url_for('static', filename=site.song_cover) }}" alt="Illustrated album cover for our special song">
+          <span class="record-spark" aria-hidden="true">✦</span>
+        </div>
+        <div class="player-details">
+          <p class="player-label">ON REPEAT IN MY HEART</p>
+          <h2>{{ site.song_title }}</h2>
+          <p class="song-artist">{{ site.song_artist }}</p>
+          <div class="equalizer" id="equalizer" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="audio-controls">
+            <button class="play-button" id="play-button" type="button" aria-label="Play song" title="Play song">
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"></path></svg>
+              <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm7 0h4v14h-4z"></path></svg>
+            </button>
+            <div class="track-area">
+              <input id="progress-slider" class="progress-slider" type="range" min="0" max="100" value="0" aria-label="Song position" disabled>
+              <div class="time-row"><span id="current-time">0:00</span><span id="duration">0:00</span></div>
+            </div>
+            <label class="volume-control" aria-label="Volume">
+              <span aria-hidden="true">♪</span>
+              <input id="volume-slider" type="range" min="0" max="1" value="0.8" step="0.01" aria-label="Volume">
+            </label>
+          </div>
+          <p class="audio-status" id="audio-status" role="status">Add your song at <code>static/audio/our-song.mp3</code> to hear it here.</p>
+        </div>
+      </div>
+      <p class="music-message">“{{ site.music_message }}”</p>
+      <audio id="song-audio" preload="metadata">
+        {% if has_song %}
+        <source src="{{ url_for('static', filename=site.song_file) }}" type="audio/mpeg">
+        {% endif %}
+        Your browser does not support audio playback.
+      </audio>
+      <div class="section-actions"><button class="button button-outline" type="button" data-screen-target="menu">← Back to our menu</button><button class="text-link" type="button" data-screen-target="finale">finish with a kiss ♡</button></div>
+    </section>
+
+    <section class="screen content-screen flower-screen" id="flower" aria-labelledby="flower-heading" hidden>
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> a little sunshine, just for you</p>
+        <h1 id="flower-heading">A flower for you<span class="heading-heart">♡</span></h1>
+      </div>
+      <div class="flower-card">
+        <span class="petal petal-one" aria-hidden="true">✿</span>
+        <span class="petal petal-two" aria-hidden="true">✧</span>
+        <span class="petal petal-three" aria-hidden="true">✿</span>
+        <img src="{{ url_for('static', filename='images/sunflower.svg') }}" alt="A smiling sunflower in a pink flower pot">
+        <div class="flower-note">
+          <span class="note-topper" aria-hidden="true">for my sunshine</span>
+          <p>{{ site.flower_message }}</p>
+          <span class="note-signoff">always yours, LOVEYYY <span aria-hidden="true">♡</span></span>
+        </div>
+      </div>
+      <div class="section-actions"><button class="button button-outline" type="button" data-screen-target="menu">← Back to our menu</button><button class="text-link" type="button" data-screen-target="finale">finish with a kiss ♡</button></div>
+    </section>
+
+    <section class="screen content-screen letter-screen" id="letter" aria-labelledby="letter-heading" hidden>
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> a few words I hope you keep</p>
+        <h1 id="letter-heading">A message from my heart<span class="heading-heart">♡</span></h1>
+        <p>There's something waiting inside, made just for you.</p>
+      </div>
+      <div class="letter-stage">
+        <div class="envelope" id="envelope">
+          <div class="envelope-letter" id="letter-paper" aria-hidden="true">
+            <p class="letter-dear">My dearest {{ site.girlfriend_name }},</p>
+            {% for paragraph in site.letter_paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+            <p class="letter-closing">{{ site.letter_closing }}<br><span>{{ site.your_name }}</span></p>
+          </div>
+          <div class="envelope-back"></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <span class="envelope-seal" aria-hidden="true">♡</span>
+        </div>
+        <button class="button button-primary open-letter-button" id="open-letter-button" type="button" aria-expanded="false">OPEN LETTER <span aria-hidden="true">♡</span></button>
+      </div>
+      <p class="letter-help" id="letter-help">Tap the button and open your little letter.</p>
+      <div class="section-actions"><button class="button button-outline" type="button" data-screen-target="menu">← Back to our menu</button><button class="text-link" type="button" data-screen-target="finale">finish with a kiss ♡</button></div>
+    </section>
+
+    <section class="screen finale-screen" id="finale" aria-labelledby="finale-heading" hidden>
+      <div class="finale-sparkles" aria-hidden="true"><span>✦</span><span>♡</span><span>✧</span><span>♡</span><span>✦</span></div>
+      <div class="finale-art">
+        <img src="{{ url_for('static', filename='images/kitten.svg') }}" alt="" aria-hidden="true">
+        <span class="finale-heart" aria-hidden="true">♡</span>
+      </div>
+      <p class="eyebrow"><span class="eyebrow-line"></span> one last thing <span class="eyebrow-line"></span></p>
+      <h1 id="finale-heading">Thank You For Being<br>My Happiness <span>♡</span></h1>
+      <p class="finale-message">{{ site.final_message }}</p>
+      <p class="finale-from">Forever your biggest fan,<br><strong>{{ site.your_name }}</strong></p>
+      <button class="button button-primary" type="button" data-screen-target="menu">TAKE ME BACK <span aria-hidden="true">↗</span></button>
+      <p class="finale-date">another month of us ·</p>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="photo-lightbox" aria-label="Photo viewer">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close photo">×</button>
+    <img id="lightbox-image" src="" alt="">
+    <p id="lightbox-caption"></p>
+  </dialog>
+
+  <footer class="site-footer"><span>made with a whole lot of love</span><span aria-hidden="true">♡</span><span>for {{ site.girlfriend_name }}</span></footer>
+</body>
+</html>

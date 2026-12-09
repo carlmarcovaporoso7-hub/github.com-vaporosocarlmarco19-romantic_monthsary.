@@ -109,7 +109,7 @@
     currentTime.textContent = "0:00";
   });
   audio.addEventListener("error", () => {
-    markAudioUnavailable("Add a valid MP3 at static/audio/our-song.mp3 to play your song.");
+    markAudioUnavailable(`Couldn't load static/${audio.dataset.songFile}. Check that the file exists and is a valid MP3.`);
   });
 
   playButton.addEventListener("click", async () => {
@@ -134,7 +134,7 @@
   });
 
   if (!audio.querySelector("source")) {
-    markAudioUnavailable("Add a valid MP3 at static/audio/our-song.mp3 to play your song.");
+    markAudioUnavailable(`No MP3 found at static/${audio.dataset.songFile}. Check song_file in config.py.`);
   }
 
   const envelope = document.getElementById("envelope");

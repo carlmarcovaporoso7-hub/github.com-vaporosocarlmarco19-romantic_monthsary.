@@ -140,11 +140,17 @@
               <input id="volume-slider" type="range" min="0" max="1" value="0.8" step="0.01" aria-label="Volume">
             </label>
           </div>
-          <p class="audio-status" id="audio-status" role="status">Add your song at <code>static/audio/our-song.mp3</code> to hear it here.</p>
+          <p class="audio-status" id="audio-status" role="status">
+            {% if has_song %}
+            Your song is ready whenever you are.
+            {% else %}
+            No song file found at <code>static/{{ site.song_file }}</code>.
+            {% endif %}
+          </p>
         </div>
       </div>
       <p class="music-message">“{{ site.music_message }}”</p>
-      <audio id="song-audio" preload="metadata">
+      <audio id="song-audio" preload="metadata" data-song-file="{{ site.song_file }}">
         {% if has_song %}
         <source src="{{ url_for('static', filename=site.song_file) }}" type="audio/mpeg">
         {% endif %}

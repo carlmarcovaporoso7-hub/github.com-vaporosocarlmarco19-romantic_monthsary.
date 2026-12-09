@@ -6,6 +6,7 @@ A mobile-first, interactive monthsary gift built with Flask, HTML, CSS, and vani
 
 ```text
 romantic_monthsary/
+├── .gitignore
 ├── app.py
 ├── config.py
 ├── requirements.txt
@@ -81,12 +82,20 @@ python -m flask --app app run --debug
 
 ## Publish a public link with Render
 
-1. Push the `romantic_monthsary` project to a GitHub repository. Include `requirements.txt` and all files in `static/` that you want to publish.
+1. Push the `romantic_monthsary` project to a GitHub repository. Include `requirements.txt` and the complete `static/` folder so the photos and song are deployed.
 2. On [Render](https://render.com/), create a **New Web Service** and connect that repository.
-3. Set the service root directory to `romantic_monthsary` if the project is inside a larger repository.
+3. This project's Git repository is rooted at `romantic_monthsary`, so leave Render's **Root Directory** blank. If you instead put the folder inside a larger repository, set the root directory to `romantic_monthsary`.
 4. Choose **Python** as the runtime and configure:
    - Build command: `pip install -r requirements.txt`
-   - Start command: `waitress-serve --listen=0.0.0.0:$PORT app:app`
+   - Start command: `gunicorn --bind 0.0.0.0:$PORT app:app`
 5. Deploy. Render will provide a public `onrender.com` URL; open it on a phone to test the live site.
 
-The service needs access to the files in `static/`, including your photos and MP3. Confirm that you have permission to publish any personal photos or music you include. Keep private or copyrighted media out of a public repository unless you have the right to share it.
+If `origin` is already configured, copy the HTTPS clone URL from your GitHub repository and update the local remote before pushing:
+
+```powershell
+$repoUrl = Read-Host "Paste the HTTPS clone URL copied from GitHub"
+git remote set-url origin $repoUrl
+git push -u origin main
+```
+
+The service needs access to every file in `static/`, including your photos and MP3. Confirm that you have permission to publish any personal photos or music you include. Keep private or copyrighted media out of a public repository unless you have the right to share it.

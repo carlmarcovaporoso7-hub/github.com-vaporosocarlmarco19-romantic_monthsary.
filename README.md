@@ -99,3 +99,13 @@ git push -u origin main
 ```
 
 The service needs access to every file in `static/`, including your photos and MP3. Confirm that you have permission to publish any personal photos or music you include. Keep private or copyrighted media out of a public repository unless you have the right to share it.
+
+## Publish with Vercel
+
+The project includes `vercel.json` and can be deployed as a Python Flask app.
+
+1. Push the project to GitHub.
+2. In Vercel, choose **Add New Project** and import the repository.
+3. Set **Root Directory** to `romantic_monthsary` if that folder is nested inside a larger repository. Leave it blank if `romantic_monthsary` itself is the repository root.
+4. Keep **Framework Preset** set to **Other**.
+5. Add no environment variables, then select **Deploy**.

@@ -141,19 +141,13 @@
             </label>
           </div>
           <p class="audio-status" id="audio-status" role="status">
-            {% if has_song %}
             Your song is ready whenever you are.
-            {% else %}
-            No song file found at <code>static/{{ site.song_file }}</code>.
-            {% endif %}
           </p>
         </div>
       </div>
       <p class="music-message">“{{ site.music_message }}”</p>
       <audio id="song-audio" preload="metadata" data-song-file="{{ site.song_file }}">
-        {% if has_song %}
         <source src="{{ url_for('static', filename=site.song_file) }}" type="audio/mpeg">
-        {% endif %}
         Your browser does not support audio playback.
       </audio>
       <div class="section-actions"><button class="button button-outline" type="button" data-screen-target="menu">← Back to our menu</button><button class="text-link" type="button" data-screen-target="finale">finish with a kiss ♡</button></div>

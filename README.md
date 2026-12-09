@@ -13,22 +13,23 @@ romantic_monthsary/
 ├── README.md
 ├── templates/
 │   └── index.html
-└── static/
-    ├── audio/
-    │   ├── Rey Valera — Pangako [Official Lyric Video with Chords].mp3
-    │   └── README.txt
-    ├── css/
-    │   └── style.css
-    ├── images/
-    │   ├── kitten.svg
-    │   ├── music-cover.svg
-    │   ├── memory-01.jpg
-    │   ├── memory-02.jpg
-    │   ├── memory-03.jpg
-    │   ├── memory-04.png
-    │   └── sunflower.svg
-    └── js/
-        └── script.js
+└── public/
+    └── static/
+        ├── audio/
+        │   ├── pangako.mp3
+        │   └── README.txt
+        ├── css/
+        │   └── style.css
+        ├── images/
+        │   ├── kitten.svg
+        │   ├── music-cover.svg
+        │   ├── memory-01.jpg
+        │   ├── memory-02.jpg
+        │   ├── memory-03.jpg
+        │   ├── memory-04.png
+        │   └── sunflower.svg
+        └── js/
+            └── script.js
 ```
 
 ## Personalize the website
@@ -40,9 +41,9 @@ Edit the clearly grouped `SITE_CONFIG` dictionary in `config.py` to change:
 - The flower and music messages, letter paragraphs, sign-off, and final message.
 - Gallery image paths, captions, and alt text.
 
-The four gallery photos are local copies from the project's `PICTURES/` folder; the originals are left unchanged there. To swap a photo, copy its replacement into `static/images/` and update its `image`, `alt`, and `caption` values in the gallery list in `config.py`. Use image formats supported by browsers such as JPG, PNG, or WebP.
+The four gallery photos are local copies from the project's `PICTURES/` folder; the originals are left unchanged there. To swap a photo, copy its replacement into `public/static/images/` and update its `image`, `alt`, and `caption` values in the gallery list in `config.py`. Use image formats supported by browsers such as JPG, PNG, or WebP.
 
-The included song is **“Pangako” by Rey Valera**. Its MP3 is stored in `static/audio/`, and the player uses the local file without autoplay. The song title, artist, and file path are editable in `config.py`. Replace `static/images/music-cover.svg` with your own cover image if desired, and update `song_cover` to match.
+The included song is **“Pangako” by Rey Valera**. Its MP3 is stored in `public/static/audio/pangako.mp3`, and the player uses the local file without autoplay. The song title, artist, and file path are editable in `config.py`. Replace `public/static/images/music-cover.svg` with your own cover image if desired, and update `song_cover` to match.
 
 ## Install and run locally (Windows PowerShell)
 
@@ -82,7 +83,7 @@ python -m flask --app app run --debug
 
 ## Publish a public link with Render
 
-1. Push the `romantic_monthsary` project to a GitHub repository. Include `requirements.txt` and the complete `static/` folder so the photos and song are deployed.
+1. Push the `romantic_monthsary` project to a GitHub repository. Include `requirements.txt` and the complete `public/static/` folder so the photos and song are deployed.
 2. On [Render](https://render.com/), create a **New Web Service** and connect that repository.
 3. This project's Git repository is rooted at `romantic_monthsary`, so leave Render's **Root Directory** blank. If you instead put the folder inside a larger repository, set the root directory to `romantic_monthsary`.
 4. Choose **Python** as the runtime and configure:
@@ -98,11 +99,11 @@ git remote set-url origin $repoUrl
 git push -u origin main
 ```
 
-The service needs access to every file in `static/`, including your photos and MP3. Confirm that you have permission to publish any personal photos or music you include. Keep private or copyrighted media out of a public repository unless you have the right to share it.
+The service needs access to every file in `public/static/`, including your photos and MP3. Confirm that you have permission to publish any personal photos or music you include. Keep private or copyrighted media out of a public repository unless you have the right to share it.
 
 ## Publish with Vercel
 
-The project includes `vercel.json` and can be deployed as a Python Flask app.
+The project includes `vercel.json` and can be deployed as a Python Flask app. Vercel serves files in `public/` through its CDN, so keep static assets there instead of routing them through the Flask function.
 
 1. Push the project to GitHub.
 2. In Vercel, choose **Add New Project** and import the repository.

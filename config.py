@@ -1,7 +1,7 @@
 """Personal details and copy used throughout the website.
 
 Edit this file to personalize the gift. Keep image and audio paths relative to
-the ``static`` directory.
+the ``public/static`` directory.
 """
 
 SITE_CONFIG = {
@@ -12,7 +12,7 @@ SITE_CONFIG = {
     "song_title": "Pangako",
     "song_artist": "Rey Valera",
     "song_cover": "images/music-cover.svg",
-    "song_file": "audio/Rey Valera — Pangako [Official Lyric Video with Chords].mp3",
+    "song_file": "audio/pangako.mp3",
     "welcome_title": "Hi, LOVEYYY! ♡",
     "welcome_prompt": "READY FOR A SURPRISE?",
     "menu_title": "For My Pretty Wifey ♡",
